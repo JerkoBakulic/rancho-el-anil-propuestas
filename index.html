@@ -379,11 +379,12 @@ details.spa[open] summary svg{transform:rotate(180deg)}
 <script src="galeria.js"></script>
 <script>
 document.documentElement.classList.add('js');
-galeria(document.getElementById('gal'));
+galeria(document.getElementById('gal'),{limit:14});
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>8),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script src="effects.js"></script>
 </body>
 </html>

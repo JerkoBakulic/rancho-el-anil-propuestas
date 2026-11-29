@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rancho El Añil · Hostería en el Cajón del Maipo</title>
+<meta name="description" content="Hostería, cabañas, spa y piscinas temperadas en El Manzano, Cajón del Maipo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.png">
+<style>
+html,body{background:#0A1730}
+:root{
+  --night:#0A1730; --night2:#11244A; --blue:#1B4D94; --sky:#A9C3EC; --paper:#F8F8F6; --ink:#0A1730; --mute:#56617A; --line:rgba(10,23,48,.12);
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+  --gut:clamp(18px,4vw,56px); --sec:clamp(60px,7vw,100px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{color:#fff;font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:rgba(169,195,236,.35)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;text-wrap:balance}
+em{font-style:italic}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--gut)}
+.sec{padding-block:var(--sec)}
+.h2{font-size:clamp(40px,4.8vw,72px);line-height:.95}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:32px}
+.head p{max-width:30rem;opacity:.8}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s}
+.nav.solid{background:rgba(10,23,48,.86);backdrop-filter:blur(14px)}
+.nav .wrap{height:76px;display:flex;align-items:center;gap:28px}
+.brand img{width:56px;height:56px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.3))}
+.links{display:flex;gap:26px;list-style:none;font-size:14.5px;margin-left:auto;color:rgba(255,255,255,.85)}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font:500 14.5px/1 var(--sans);border:0;cursor:pointer;transition:background .25s,transform .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-w{background:#fff;color:var(--night)}
+.btn-w:hover{background:#E3ECF9}
+.btn-b{background:var(--blue);color:#fff}
+.btn-b:hover{background:#143c76}
+.glass{background:rgba(10,23,48,.38);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media(max-width:1000px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 52px);min-height:640px;max-height:980px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;transform:scale(1.08);animation:settle 2.2s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,23,48,.55) 0%,rgba(10,23,48,0) 22%),linear-gradient(90deg,rgba(10,23,48,.82) 0%,rgba(10,23,48,.35) 38%,rgba(10,23,48,0) 58%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:36px;padding-bottom:clamp(32px,5vh,56px)}
+.hero h1{font-size:clamp(54px,7vw,112px);line-height:.9;text-shadow:0 16px 38px rgba(0,0,0,.3)}
+.hero h1 em{color:var(--sky)}
+.hero p{max-width:28rem;margin-top:18px;color:rgba(255,255,255,.88);font-size:17px;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.book{width:min(360px,100%);border-radius:22px;padding:20px;flex:none}
+.book h2{font-size:26px;line-height:1;margin-bottom:14px}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book label{display:block;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:10px}
+.book input,.book select{display:block;width:100%;margin-top:5px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:var(--night);font:400 14px var(--sans);padding:0 12px;color-scheme:light}
+.book .btn{width:100%;justify-content:center}
+.book small{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.75);text-align:center}
+
+/* welcome strip */
+.wel .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
+.wel p{color:rgba(255,255,255,.8);max-width:36rem;margin-top:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18)}
+.nums div{padding:18px 0 0}
+.nums b{display:block;font:400 clamp(40px,4vw,56px)/1 var(--serif);color:var(--sky)}
+.nums span{font-size:13.5px;color:rgba(255,255,255,.72)}
+
+/* services tabs */
+.svc{background:var(--night2)}
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,3vw,48px);align-items:stretch}
+.tl{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.16)}
+.tl button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.16);font:400 24px/1.1 var(--serif);color:rgba(255,255,255,.6);transition:color .25s,padding .3s var(--ease)}
+.tl button:hover{color:#fff}
+.tl button[aria-selected="true"]{color:#fff;padding-left:12px}
+.tl button svg{width:16px;height:16px;opacity:0;transition:opacity .25s}
+.tl button[aria-selected="true"] svg{opacity:1}
+.tl button:focus-visible{outline:2px solid var(--sky)}
+.panel{display:grid;grid-template-columns:1.25fr 1fr;border-radius:24px;overflow:hidden;background:#0D1D3D;min-height:480px}
+.panel[hidden]{display:none}
+.panel .ph{position:relative}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .in{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column}
+.panel h3{font-size:clamp(34px,3.4vw,50px);line-height:1}
+.panel p{color:rgba(255,255,255,.8);margin-top:12px;font-size:15.5px}
+.kv{list-style:none;margin-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.kv li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.kv b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel .btn{margin-top:auto;align-self:flex-start}
+.panel .in>.btn{margin-top:22px}
+.scroll{max-height:250px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+
+/* light area */
+.light{background:var(--paper);color:var(--ink)}
+.light .head p{color:var(--mute);opacity:1}
+.day{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.dc{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;color:#fff}
+.dc img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.dc:hover img{transform:scale(1.05)}
+.dc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,23,48,.85) 0%,rgba(10,23,48,0) 55%)}
+.dc div{position:absolute;z-index:2;left:16px;right:16px;bottom:14px}
+.dc time{font:400 34px/1 var(--serif);color:var(--sky)}
+.dc p{font-size:14px;line-height:1.35;margin-top:6px}
+.fdl{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(24px,3vw,40px);border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(10,23,48,.06),0 10px 30px rgba(10,23,48,.07)}
+.fdl .big{font:400 clamp(70px,8vw,124px)/.85 var(--serif);color:var(--blue)}
+.fdl h3{font-size:clamp(28px,2.6vw,38px);line-height:1}
+.fdl p{color:var(--mute);margin-top:8px;font-size:15px;max-width:44rem}
+
+/* gallery */
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.g-chips button{height:38px;padding:0 16px;border-radius:999px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;font-size:14px;transition:background .2s,color .2s}
+.g-chips button[aria-pressed="true"]{background:var(--night);color:#fff;box-shadow:none}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g-it{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:16/11;background:#e6e8ec}
+.g-it img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.g-it:hover img{transform:scale(1.05)}
+.g-more{display:flex;margin:18px auto 0;height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--night);color:#fff;cursor:pointer;font-size:14.5px;align-items:center}
+.g-more[hidden]{display:none}
+.g-lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max-width:100vw;max-height:100vh}
+.g-lb::backdrop{background:rgba(6,14,30,.95)}
+.g-lb figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px 80px}
+.g-lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:10px}
+.g-lb figcaption{color:rgba(255,255,255,.85);font-size:14px;white-space:pre}
+.g-lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.g-lb button:hover{background:rgba(255,255,255,.25)}
+.g-lb button svg{width:22px;height:22px}
+.g-x{top:18px;right:18px}.g-p{left:18px;top:50%;margin-top:-26px}.g-n{right:18px;top:50%;margin-top:-26px}
+
+/* inclusive + contact */
+.inc{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px;border-radius:24px;background:var(--blue);color:#fff}
+.inc img.ph{width:clamp(160px,22vw,300px);aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.inc h3{font-size:clamp(30px,3vw,44px);line-height:1}
+.inc p{color:rgba(255,255,255,.86);margin-top:8px;font-size:15px;max-width:52rem}
+.inc .seal{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px;color:rgba(255,255,255,.86)}
+.inc .seal img{height:44px;width:auto;background:#fff;border-radius:50%}
+.foot{padding:var(--sec) 0 28px}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.foot h2 em{color:var(--sky)}
+.foot .how{color:rgba(255,255,255,.8);margin-top:14px;max-width:30rem}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:26px;font-size:15px}
+.fg h4{font:500 12.5px var(--sans);color:rgba(255,255,255,.7);margin-bottom:6px}
+.fg a:hover{color:var(--sky)}
+.map{border-radius:20px;overflow:hidden;min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(.8)}
+.fine{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.7)}
+.fine .lg{display:flex;gap:12px;align-items:center}
+.fine .lg img{height:52px;width:auto}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.h-in{animation:hin 1s var(--ease) both}
+@keyframes hin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+@media(max-width:900px){
+  .hero{max-height:none}
+  .hero>img{object-position:72% 55%}
+  .hero::after{background:linear-gradient(180deg,rgba(10,23,48,.5) 0%,rgba(10,23,48,0) 20%,rgba(10,23,48,.25) 45%,rgba(10,23,48,.92) 100%)}
+  .hero .wrap{flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:20px;gap:18px}
+  .book{width:100%;padding:16px}
+  .book h2,.book small{display:none}
+  .head{flex-direction:column;align-items:flex-start;gap:10px}
+  .wel .wrap,.tabs,.panel,.ft{grid-template-columns:1fr}
+  .tl{flex-direction:row;overflow-x:auto;border:0;gap:8px;scrollbar-width:none;padding-bottom:4px}
+  .tl button{flex:none;border:0;padding:9px 16px!important;border-radius:999px;background:rgba(255,255,255,.08);font:500 14px var(--sans)}
+  .tl button[aria-selected="true"]{background:#fff;color:var(--night)}
+  .tl button svg{display:none}
+  .panel .ph{aspect-ratio:16/10}
+  .day{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .dc{scroll-snap-align:start}
+  .fdl{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:1fr 1fr}
+  .inc{grid-template-columns:1fr}
+  .inc img.ph{width:100%}
+  .g-lb figure{padding:60px 12px}
+  .g-p,.g-n{top:auto;bottom:18px;margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script src="switcher.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Rancho El Añil, inicio"><img src="img/logo.png" alt="Rancho El Añil"></a>
+    <ul class="links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#fullday">Full Day</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#inclusivo">Turismo inclusivo</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-w" href="#reservar">Reservar <svg><use href="#ar"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="reservar">
+  <img src="img/rueda.jpg" alt="Rueda de carreta frente a la recepción de la Hostería Rancho El Añil" fetchpriority="high">
+  <div class="wrap">
+    <div>
+      <h1><span class="h-in" style="display:block;animation-delay:.15s">Hostería</span><span class="h-in" style="display:block;animation-delay:.28s"><em>Rancho El Añil</em></span></h1>
+      <p class="h-in" style="animation-delay:.45s">Un lugar mágico en el Cajón del Maipo: más de 20 hectáreas de naturaleza, lejos de la rutina y muy cerca de Santiago.</p>
+    </div>
+    <form class="book glass h-in" style="animation-delay:.6s" id="book">
+      <h2>Consultar disponibilidad</h2>
+      <div class="row">
+        <label>Llegada<input type="date" name="in" required></label>
+        <label>Salida<input type="date" name="out" required></label>
+      </div>
+      <label>Huéspedes<select name="n"><option>2 adultos</option><option>1 adulto</option><option>3 personas</option><option>4 personas</option><option>5 a 6 personas</option><option>7 a 10 personas</option></select></label>
+      <button class="btn btn-w" type="submit">Consultar por WhatsApp <svg><use href="#ar"/></svg></button>
+      <small>Atención de martes a domingo, 09:00 a 18:00</small>
+    </form>
+  </div>
+</section>
+
+<section class="wel sec">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2">Bienvenidos a la <em style="color:var(--sky)">hostería</em></h2>
+      <p>Habitaciones y cabañas equipadas, tres salones de reuniones para su empresa, áreas verdes, spa, piscinas (una de ellas temperada), senderismo, turismo inclusivo, turismo ecuestre y mucho más.</p>
+    </div>
+    <div class="nums rv"><div><b>20 ha</b><span>de naturaleza</span></div><div><b>27</b><span>cabañas y habitaciones</span></div><div><b>250</b><span>personas en el restaurante</span></div></div>
+  </div>
+</section>
+
+<section class="svc sec" id="servicios">
+  <div class="wrap">
+    <div class="head rv"><h2 class="h2">Servicios</h2><p>Todo dentro del rancho, sin tomar el auto.</p></div>
+    <div class="tabs rv">
+      <div class="tl" role="tablist" aria-label="Servicios" id="tl"></div>
+      <div id="panels">
+        <article class="panel" data-t="Cabañas">
+          <div class="ph"><img src="img/cabanas-noche.jpg" alt="Cabañas del bosque iluminadas de noche" loading="lazy"></div>
+          <div class="in"><h3>Cabañas</h3><p>14 cabañas equipadas con cocina, parrilla, utensilios y televisión. Incluyen el uso de las piscinas, una de ellas temperada.</p>
+            <ul class="kv"><li>Grande Añil · 6 a 10 personas<b>$135.000 – $210.000</b></li><li>Mediana Torrecilla · 2 a 4 personas<b>$90.000 – $120.000</b></li><li>Check-in · check-out<b>15:00 · 11:00</b></li></ul>
+            <a class="btn btn-w" href="#reservar">Consultar fechas <svg><use href="#ar"/></svg></a></div>
+        </article>
+        <article class="panel" data-t="Habitaciones">
+          <div class="ph"><img src="img/hab-velas.jpg" alt="Habitación matrimonial de la hostería" loading="lazy"></div>
+          <div class="in"><h3>Habitaciones · Hostería</h3><p>13 habitaciones matrimoniales o familiares con frigobar y baño privado. Desayuno incluido; almuerzo aparte.</p>
+            <ul class="kv"><li>Por persona adulta<b>$45.000</b></li><li>Niños de 3 a 10 años<b>$35.000</b></li><li>Check-in · check-out<b>15:00 · 11:00</b></li></ul>
+            <a class="btn btn-w" href="#reservar">Consultar fechas <svg><use href="#ar"/></svg></a></div>
+        </article>
+        <article class="panel" data-t="Piscinas">
+          <div class="ph"><img src="img/piscina-atardecer.jpg" alt="Piscina con cascada al atardecer" loading="lazy"></div>
+          <div class="in"><h3>Piscinas</h3><p>Piscinas al aire libre para adultos y niños, con tobogán y agua de vertiente, y una piscina temperada para eliminar el cansancio acumulado.</p>
+            <ul class="kv"><li>Piscina temperada<b>28 a 30 °C</b></li><li>Horario<b>10:30 a 18:00</b></li><li>Niños<b>con supervisión de un adulto</b></li></ul></div>
+        </article>
+        <article class="panel" data-t="Spa Añil">
+          <div class="ph"><img src="img/spa.jpg" alt="Sala de masajes del Spa Añil" loading="lazy"></div>
+          <div class="in"><h3>Spa Añil</h3><p>Tres salas de masajes, sauna y tina de aromaterapia. Reservas de martes a domingo, de 10:00 a 18:00. Cupos limitados.</p>
+            <div class="scroll"><ul class="kv">
+              <li>Masaje relajación o descontracturante ½ h · 1 h<b>$25.000 · $35.000</b></li>
+              <li>Piedras calientes 1 h<b>$37.000</b></li>
+              <li>Facial-craneal ½ h · 45 min<b>$25.000 · $30.000</b></li>
+              <li>Reflexología 50 min<b>$30.000</b></li>
+              <li>Silla ergonómica 20 min<b>$18.000</b></li>
+              <li>Sauna ½ h · promo 2 personas<b>$15.000 · $21.000</b></li>
+              <li>Sauna 1 h · promo 2 personas<b>$20.000 · $32.000</b></li>
+              <li>Baño de hierbas aromáticas<b>$17.000</b></li>
+              <li>Promo masaje ½ h + sauna o tina<b>$30.000</b></li>
+              <li>Promo masaje 1 h + sauna o tina<b>$39.000</b></li>
+              <li>Promo facial-craneal + tina o sauna<b>$30.000</b></li>
+            </ul></div></div>
+        </article>
+        <article class="panel" data-t="Restaurante">
+          <div class="ph"><img src="img/comedor.jpg" alt="Comedor del restaurante con velas" loading="lazy"></div>
+          <div class="in"><h3>Restaurante</h3><p>Ven a descubrir este lugar mágico junto con la tradicional comida chilena. Dos confortables comedores con capacidad para 250 personas.</p>
+            <ul class="kv"><li>Capacidad<b>250 personas</b></li><li>Comedores<b>2</b></li></ul></div>
+        </article>
+        <article class="panel" data-t="Aventuras">
+          <div class="ph"><img src="img/cabalgata.jpg" alt="Cabalgata por un sendero del rancho" loading="lazy"></div>
+          <div class="in"><h3>Programas y aventuras</h3><p>Vive la cordillera de una manera diferente con el equipo de guías de Añil Aventura: senderismo diurno, senderismo astronómico, cicloturismo y turismo ecuestre.</p>
+            <ul class="kv"><li>Senderismo, por persona<b>$9.500</b></li><li>Niveles<b>básico · intermedio · avanzado</b></li><li>Reserva<b>previa</b></li></ul></div>
+        </article>
+        <article class="panel" data-t="Entretención">
+          <div class="ph"><img src="img/pool.jpg" alt="Jugador apuntando la bola en la mesa de pool" loading="lazy"></div>
+          <div class="in"><h3>Entretención</h3><p>Más de 20 hectáreas para disfrutar y relajarse: cancha de tenis, multicancha de baby fútbol, taca-taca, ping-pong, juegos de salón, juegos infantiles y salón de pool (solo adultos).</p></div>
+        </article>
+        <article class="panel" data-t="Seminarios">
+          <div class="ph"><img src="img/charla.jpg" alt="Seminario en uno de los salones" loading="lazy"></div>
+          <div class="in"><h3>Seminarios y eventos</h3><p>Tres amplios salones para eventos y seminarios, con restaurante y alojamiento en el mismo lugar.</p>
+            <ul class="kv"><li>Salón Quillay<b>200 personas</b></li><li>Salón Ulmo<b>90 personas</b></li><li>Salón Aromo<b>80 personas</b></li></ul>
+            <a class="btn btn-w" href="mailto:reservas@ranchoelanil.cl?subject=Cotizaci%C3%B3n%20de%20evento">Cotizar evento <svg><use href="#ar"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="light">
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv"><h2 class="h2">Un día en El Añil</h2><p>De la neblina de la mañana a la fogata bajo las estrellas.</p></div>
+    <div class="day rv">
+      <div class="dc"><img src="img/t/mirador-amanecer.jpg" alt="Amanecer sobre la cordillera" loading="lazy"><div><time>07:10</time><p>Neblina sobre el valle desde el mirador.</p></div></div>
+      <div class="dc"><img src="img/t/piscina-vapor.jpg" alt="Piscina con vapor en la mañana" loading="lazy"><div><time>10:30</time><p>Abren las piscinas, una temperada.</p></div></div>
+      <div class="dc"><img src="img/t/brindis.jpg" alt="Pareja brindando en el corredor" loading="lazy"><div><time>13:30</time><p>Almuerzo chileno en el corredor.</p></div></div>
+      <div class="dc"><img src="img/t/mirador-picnic.jpg" alt="Picnic frente a la cordillera rosada" loading="lazy"><div><time>19:40</time><p>La cordillera se pone rosada.</p></div></div>
+      <div class="dc"><img src="img/t/fogata.jpg" alt="Fogata bajo la Vía Láctea" loading="lazy"><div><time>21:00</time><p>Senderismo astronómico y fogata.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fullday" style="padding-top:0">
+  <div class="wrap">
+    <div class="fdl rv">
+      <div class="big">$10.000</div>
+      <div>
+        <h3>Full Day · martes a domingo, 11:00 a 18:00</h3>
+        <p>Entrada por persona (niños desde 3 años pagan). Incluye piscina temperada con gorra de baño, jacuzzi, hidromasaje, tenis, pool (adultos), ping-pong y taca-taca. Almuerzo a la carta en el restaurante: consumo mínimo $15.000 adulto y $10.000 niño, sin líquidos. No hay zona de picnic. La reserva se mantiene hasta las 14:00.</p>
+      </div>
+      <a class="btn btn-b" href="https://wa.me/56978985394?text=Hola%2C%20quisiera%20reservar%20un%20Full%20Day" target="_blank" rel="noopener">Reservar <svg><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="galeria" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><h2 class="h2">Galería</h2><p>Hostería, cabañas, piscinas, spa, carretas y naturaleza.</p></div>
+    <div id="gal"></div>
+  </div>
+</section>
+
+<section class="sec" id="inclusivo" style="padding-top:0">
+  <div class="wrap">
+    <div class="inc rv">
+      <img class="ph" src="img/t/inclusivo.jpg" alt="Trekking inclusivo en silla joëlette" loading="lazy">
+      <div>
+        <h3>Turismo inclusivo</h3>
+        <p>Desde 2016 trabajamos con niños y jóvenes con capacidades distintas del Cajón del Maipo en hidroterapia, actividades lúdicas y trekking inclusivo para personas no videntes y con movilidad reducida. Junto a la Fundación ERES y Albergo Ético desarrollamos un programa de reinserción laboral para jóvenes con síndrome de Down.</p>
+        <div class="seal"><img src="img/sello-turismo-accesible.png" alt="Sello Compromiso Turismo Accesible" loading="lazy">Reconocidos por FEDETUR y el Municipio de San José de Maipo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="foot" id="contacto">
+  <div class="wrap">
+    <div class="ft">
+      <div class="rv">
+        <h2 class="h2">Te esperamos en <em>El Manzano</em>.</h2>
+        <p class="how">Al principio del sector El Manzano, a mano izquierda del camino principal, a 11 km de Las Vizcachas.</p>
+        <div class="fg">
+          <div><h4>Dirección</h4>Camino al Volcán 9716<br>El Manzano, Cajón del Maipo</div>
+          <div><h4>Horario</h4>Martes a domingo<br>09:00 a 18:00 h</div>
+          <div><h4>Teléfono · WhatsApp</h4><a href="tel:+56228711320">+56 2 2871 1320</a><br><a href="https://wa.me/56978985394" target="_blank" rel="noopener">+56 9 7898 5394</a></div>
+          <div><h4>Email</h4><a href="mailto:reservas@ranchoelanil.cl">reservas@ranchoelanil.cl</a></div>
+        </div>
+      </div>
+      <div class="map rv"><iframe title="Mapa: Camino al Volcán 9716, El Manzano" loading="lazy" src="https://www.google.com/maps?q=Camino+al+Volc%C3%A1n+9716,+El+Manzano,+San+Jos%C3%A9+de+Maipo&output=embed"></iframe></div>
+    </div>
+    <div class="fine"><div class="lg"><img src="img/logo.png" alt="Rancho El Añil"><img src="img/camara-turismo.png" alt="Cámara de Turismo Cajón del Maipo"></div><span>© 2026 Rancho El Añil · <a href="https://www.instagram.com/rancho_el_anil/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/ranchoanil/" target="_blank" rel="noopener">Facebook</a></span></div>
+  </div>
+</footer>
+</main>
+
+<script src="galeria.js"></script>
+<script>
+document.documentElement.classList.add('js');
+galeria(document.getElementById('gal'));
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+// tabs
+const tl=document.getElementById('tl'),panels=[...document.querySelectorAll('#panels .panel')];
+panels.forEach((p,i)=>{
+  p.id='p'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);p.hidden=i>0;
+  const b=document.createElement('button');b.type='button';b.id='t'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','p'+i);
+  b.setAttribute('aria-selected',i===0);b.tabIndex=i===0?0:-1;
+  b.innerHTML=p.dataset.t+'<svg><use href="#ar"/></svg>';b.onclick=()=>sel(i);tl.append(b);
+});
+const tabs=[...tl.children];
+function sel(i,focus){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panels.forEach((p,k)=>p.hidden=k!==i);if(focus)tabs[i].focus()}
+tl.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
+  if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%tabs.length,1)}
+  if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+tabs.length)%tabs.length,1)}});
+// booking → WhatsApp
+const f=document.getElementById('book');const today=new Date().toISOString().slice(0,10);
+f.in.min=today;f.out.min=today;
+f.in.addEventListener('change',()=>{f.out.min=f.in.value;if(f.out.value&&f.out.value<=f.in.value)f.out.value=''});
+f.addEventListener('submit',e=>{e.preventDefault();const fmt=v=>v.split('-').reverse().join('/');
+  window.open('https://wa.me/56978985394?text='+encodeURIComponent('Hola, quisiera consultar disponibilidad del '+fmt(f.in.value)+' al '+fmt(f.out.value)+' para '+f.n.value+'.'),'_blank','noopener')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

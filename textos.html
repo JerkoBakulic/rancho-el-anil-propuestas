@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rancho El Añil · Textos rescatados</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{
+  --paper:#FBFAF7; --paper2:#F1EFEA; --ink:#0F1E36; --blue:#1B4D94; --blue-d:#133A72; --mute:#556074; --line:rgba(15,30,54,.13);
+  --ojo:#8A4B00; --ojo-bg:#FBF1DF; --out:#9A2B2B;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:120px}
+body{color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+::selection{background:rgba(27,77,148,.2)}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{color:var(--blue-d)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+em{font-style:italic;color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+.top{padding-block:clamp(40px,6vw,76px) clamp(28px,4vw,44px)}
+.top h1{font-size:clamp(40px,5.4vw,72px);line-height:.98;max-width:16ch}
+.top p{max-width:62ch;color:var(--mute);margin-top:18px;font-size:17px}
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--line)}
+.how h2{font-size:25px;line-height:1.1}
+.how p{color:var(--mute);font-size:15px;margin-top:6px}
+.sw{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;cursor:pointer}
+.sw input{appearance:none;width:40px;height:24px;border-radius:999px;background:rgba(15,30,54,.22);position:relative;cursor:pointer;transition:background .25s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,30,54,.3);transition:transform .25s var(--ease)}
+.sw input:checked{background:var(--blue)}
+.sw input:checked::after{transform:translateX(16px)}
+
+.idx{position:sticky;top:52px;z-index:20;background:rgba(251,250,247,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding-block:13px;font-size:14.5px}
+.idx .wrap::-webkit-scrollbar{display:none}
+.idx a{flex:none;color:var(--mute);text-decoration:none}
+.idx a:hover{color:var(--ink)}
+.idx a span{font-variant-numeric:tabular-nums;color:var(--ojo);margin-left:5px;font-weight:600}
+
+.grp{padding-top:clamp(40px,5vw,64px)}
+.grp>header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.grp h2{font-size:clamp(30px,3.4vw,44px);line-height:1}
+.grp>header a{font-size:14.5px;white-space:nowrap}
+.grp>header p{flex-basis:100%;color:var(--mute);font-size:15px;max-width:66ch}
+
+.it{display:grid;grid-template-columns:190px minmax(0,1fr) 132px;gap:8px clamp(16px,3vw,40px);padding:20px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.it h3{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--ink)}
+.it .tx{color:var(--mute);font-size:15.5px;max-width:68ch}
+.it .tx p+p,.it .tx p+ul,.it .tx ul+p{margin-top:9px}
+.it .tx strong{color:var(--ink);font-weight:600}
+.it .tx ul{list-style:none}
+.it .tx li{padding:5px 0;border-top:1px solid var(--line)}
+.it .tx li:last-child{border-bottom:1px solid var(--line)}
+.it .tx li b{font-weight:500;color:var(--ink);float:right;margin-left:14px;font-variant-numeric:tabular-nums}
+.ojo{display:flex;gap:9px;align-items:baseline;margin-top:11px;padding:9px 12px;border-radius:8px;background:var(--ojo-bg);color:var(--ojo);font-size:14px;line-height:1.45;max-width:68ch}
+.ojo::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;translate:0 -1px}
+.ojo b{font-weight:600}
+.ck{justify-self:end;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:var(--mute);padding:6px 0;user-select:none}
+.ck input{appearance:none;width:20px;height:20px;border-radius:5px;border:1.5px solid rgba(15,30,54,.4);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ck input::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px;opacity:0}
+.ck input:checked{background:var(--out);border-color:var(--out)}
+.ck input:checked::after{opacity:1}
+.ck.use input:checked{background:var(--blue);border-color:var(--blue)}
+.ck:hover{color:var(--ink)}
+.it.off .tx,.it.off h3{opacity:.45;text-decoration:line-through;text-decoration-color:rgba(154,43,43,.5)}
+.it.off .ojo{opacity:.45}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.bar p{font-size:14.5px;color:rgba(255,255,255,.86)}
+.bar p b{font-weight:600;color:#fff}
+.bar div{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:var(--ink);font:500 14.5px/1 var(--sans);transition:background .2s,transform .2s}
+.btn:hover{background:#E4ECF8}
+.btn:active{transform:scale(.97)}
+.btn.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.gh:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible{outline-color:#fff}
+
+@media(max-width:820px){
+  .how{grid-template-columns:1fr}
+  .it{grid-template-columns:1fr}
+  .ck{justify-self:start}
+  .bar p{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script src="switcher.js"></script>
+<main>
+  <div class="wrap top">
+    <h1>Todos los textos de la <em>otra versión</em>, ordenados.</h1>
+    <p>Recorrimos las 15 páginas de khamailion.com/rancho_el_anil y pusimos cada texto en la propuesta elegida, Hora Azul, en el lugar donde un visitante lo buscaría. Esta página es el inventario: qué texto es, dónde quedó y qué falta confirmar antes de publicar. Todas las fotos son las nuestras, salvo las de archivo de la historia.</p>
+    <ul class="how">
+      <li><h2>Dónde quedó cada cosa</h2><p>La historia va como línea de tiempo, después de turismo inclusivo. Cada servicio tiene su ficha en una sección con pestañas, para que la página siga siendo corta. Promociones, noticias, reseñas y la solicitud de reserva van hacia el final.</p></li>
+      <li><h2>Qué hay que confirmar</h2><p>Los datos que no calzan con el sitio actual llevan una nota naranja. Solo se ven en esta página; el sitio no las muestra.</p></li>
+      <li><h2>Cómo decidir</h2><p>Marque «Quitar» en lo que no quiera publicar. Abajo se arma la lista para copiarla y enviarla; nada se borra hasta que lo confirmen.</p></li>
+    </ul>
+  </div>
+  <nav class="idx" aria-label="Secciones"><div class="wrap" id="idx"></div></nav>
+  <div class="wrap" id="inv"></div>
+</main>
+<div class="bar"><div class="wrap"><p id="res" aria-live="polite"></p><div><button class="btn gh" id="clr" type="button">Desmarcar todo</button><button class="btn" id="cp" type="button">Copiar mis decisiones</button></div></div></div>
+
+<script src="contenido.js"></script>
+<script>
+(function(){
+  var A=window.ANIL,G=[];
+  function P(a){return (a||[]).map(function(x){return '<p>'+x+'</p>'}).join('')}
+  function L(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+  function plain(h){return h.replace(/<[^>]+>/g,'')}
+  /* grupo: {id,titulo,href,nota,items:[{k,h,tx,ojos:[]}]} */
+  var H=A.historia,g={id:'historia',titulo:'Historia',href:'index.html#historia',nota:'Sección nueva, después de turismo inclusivo, como línea de tiempo: 1996, el relevo y hoy.',items:[]};
+  g.items.push({k:'h-intro',h:'Título y presentación',tx:'<p><strong>'+plain(H.titulo)+'</strong></p><p>'+H.intro+'</p>'});
+  g.items.push({k:'h-cita',h:'Frase de bienvenida',tx:'<p>'+H.cita+'</p><p>— '+H.firma+'</p>'});
+  H.capitulos.forEach(function(c,i){g.items.push({k:'h-c'+i,h:(c.hito?'Hito «'+c.hito+'»':c.tab),tx:'<p><strong>'+c.h+'</strong></p>'+P(c.p)+(c.lista?L(c.lista.map(function(x){return '<strong>'+x[0]+'.</strong> '+x[1]})):''),ojos:c.ojo?[c.ojo]:[]})});
+  g.items.push({k:'h-fotos',h:'Fotos de archivo',tx:'<p>Las 7 fotos antiguas del Cajón del Maipo, completas y sin retoques. No traen fecha ni autor, así que no llevan rótulo individual.</p>'});
+  G.push(g);
+
+  G.push({id:'portada',titulo:'Portada',href:'index.html',nota:'Lo que la portada de khamailion muestra antes de entrar a cada página.',items:[
+    {k:'c-cifras',h:'Cifras',tx:L(A.cifras.map(function(c){return c[1]+'<b>'+c[0]+'</b>'}))},
+    {k:'c-formas',h:'Cuatro formas de vivir el rancho',tx:'<p><strong>'+plain(A.detalle.titulo)+'</strong> '+A.detalle.intro+'</p>'+L(A.detalle.formas.map(function(x){return '<strong>'+x[0]+'.</strong> '+x[3]+' '+x[4]}))},
+    {k:'c-mom',h:'Momentos (galería)',tx:'<p><strong>'+A.momentos.titulo+'</strong></p><p>'+A.momentos.fotos.map(function(x){return x[1]}).join(' · ')+'</p>'},
+    {k:'c-pie',h:'Pie de página',tx:'<p>'+A.pie.texto+'</p><p>'+A.pie.firma+'</p>'}]});
+  A.detalle.fichas.forEach(function(f,n){
+    var g={id:f.id,titulo:f.tab,href:'index.html#fichas',ficha:f.id,items:[]};
+    g.items.push({k:f.id+'-pres',h:'Presentación',tx:'<p><strong>'+f.h+'</strong></p><p>'+f.bajada+'</p>'});
+    g.items.push({k:f.id+'-txt',h:'Texto principal',tx:'<p><strong>'+f.sub+'</strong></p>'+P(f.p)});
+    if(f.datos)g.items.push({k:f.id+'-datos',h:f.datosH||'Datos',tx:L(f.datos.map(function(d){return d[0]+'<b>'+d[1]+'</b>'})),ojos:f.datos.filter(function(d){return d[2]}).map(function(d){return d[0]+': '+d[2]})});
+    (f.tablas||[]).forEach(function(t,i){g.items.push({k:f.id+'-t'+i,h:t.h,tx:L(t.filas.map(function(r){return r[0]+' · '+r[1]+'<b>'+r[2]+'</b>'})),ojos:t.filas.filter(function(r){return r[3]}).map(function(r){return r[0]+': '+r[3]})})});
+    if(f.lista)g.items.push({k:f.id+'-lista',h:'Lista',tx:'<p><strong>'+f.lista.h+'</strong></p>'+L(f.lista.li)});
+    if(f.extra)g.items.push({k:f.id+'-extra',h:'Bloque adicional',tx:'<p><strong>'+f.extra.h+'</strong></p><p>'+f.extra.p+'</p>'});
+    if(f.nota)g.items.push({k:f.id+'-nota',h:'Condiciones de reserva',tx:'<p>'+f.nota+'</p>'});
+    if(f.cita)g.items.push({k:f.id+'-cita',h:'Reseña',tx:'<p>'+f.cita[0]+'</p><p>— '+f.cita[1]+'</p>',ojos:[A.vocesOjo]});
+    if(f.fotos)g.items.push({k:f.id+'-fotos',h:'Fotos con su pie',tx:(f.fotosH?'<p><strong>'+f.fotosH+'</strong></p>':'')+'<p>'+f.fotos.map(function(x){return x[1]}).join(' · ')+'</p>'});
+    if(f.ojo)g.items[0].ojos=[f.ojo];
+    G.push(g);
+  });
+
+  G.push({id:'promociones',titulo:'Promociones',href:'index.html#promociones',nota:'Franja después del Full Day.',items:[{k:'pr',h:'Título y condiciones',tx:'<p><strong>'+plain(A.promos.titulo)+'</strong></p><p>'+A.promos.intro+'</p><p>'+A.promos.nota+'</p>',ojos:[A.promos.ojo]}]});
+  G.push({id:'noticias',titulo:'Noticias',href:'index.html#noticias',nota:'Después de turismo inclusivo, porque la única noticia trata de ese tema.',items:[{k:'n-tit',h:'Título y presentación',tx:'<p><strong>'+plain(A.noticias.titulo)+'</strong></p><p>'+A.noticias.intro+'</p>'}].concat(A.noticias.notas.map(function(n,i){return {k:'n'+i,h:n.tag,tx:'<p><strong>'+n.h+'</strong></p>'+P(n.p),ojos:n.ojo?[n.ojo]:[]}}))});
+  G.push({id:'resenas',titulo:'Reseñas',href:'index.html#plan',nota:'Franja breve antes de la solicitud de reserva.',items:A.voces.map(function(v,i){return {k:'v'+i,h:'Reseña '+(i+1),tx:'<p>'+v[0]+'</p><p>— '+v[1]+'</p>',ojos:i?[]:[A.vocesOjo]}})});
+  var Pl=A.plan;
+  G.push({id:'solicitud',titulo:'Solicitud de reserva',href:'index.html#plan',nota:'Sección nueva antes del contacto. El formulario arma un mensaje de WhatsApp; no guarda datos.',items:[
+    {k:'p-tit',h:'Título y presentación',tx:'<p><strong>'+plain(Pl.titulo)+'</strong></p><p>'+Pl.intro+'</p>'},
+    {k:'p-form',h:'Formulario',tx:'<p><strong>'+Pl.formH+'</strong></p><p>'+Pl.formP+'</p><p>Campos: nombre, llegada, salida, personas, experiencia, email y teléfono.</p>'},
+    {k:'p-llegar',h:'Cómo llegar',tx:'<p>'+Pl.llegar+'</p>',ojos:[Pl.llegarOjo]},
+    {k:'p-datos',h:'El rancho en datos',tx:L(Pl.datos.map(function(d){return d[0]+'<b>'+d[1]+'</b>'}))}]});
+  G.push({id:'alternativas',titulo:'Sin usar',alt:true,nota:'Textos que compiten con uno que ya está en el diseño. Quedan guardados; marque «Usar» si prefieren alguno.',items:A.alternativas.map(function(a,i){return {k:'a'+i,h:a[0],tx:'<p>'+a[1]+'</p><p>'+a[2]+'</p>'}})});
+
+  var KEY='anil-decisiones',dec={};try{dec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var inv=document.getElementById('inv'),idx=document.getElementById('idx'),h='',ih='';
+  G.forEach(function(g){
+    var no=g.items.reduce(function(s,i){return s+(i.ojos?i.ojos.length:0)},0);
+    ih+='<a href="#'+g.id+'">'+g.titulo+(no?'<span title="'+no+' por confirmar">'+no+'</span>':'')+'</a>';
+    h+='<section class="grp" id="'+g.id+'"><header><h2>'+g.titulo+'</h2>'+(g.href?'<a href="'+g.href+'"'+(g.ficha?' data-go="'+g.ficha+'"':'')+'>Verlo en la propuesta</a>':'')+(g.nota?'<p>'+g.nota+'</p>':'')+'</header>';
+    g.items.forEach(function(i){
+      h+='<div class="it'+(dec[i.k]&&!g.alt?' off':'')+'" data-k="'+i.k+'" data-g="'+g.titulo+'" data-h="'+i.h.replace(/"/g,'&quot;')+'"><h3>'+i.h+'</h3><div class="tx">'+i.tx+(i.ojos||[]).map(function(o){return '<p class="ojo"><span><b>Por confirmar.</b> '+o+'</span></p>'}).join('')+'</div>'+
+        '<label class="ck'+(g.alt?' use':'')+'"><input type="checkbox"'+(dec[i.k]?' checked':'')+(g.alt?' data-use':'')+'>'+(g.alt?'Usar':'Quitar')+'</label></div>';
+    });
+    h+='</section>';
+  });
+  inv.innerHTML=h;idx.innerHTML=ih;
+
+  var res=document.getElementById('res');
+  function sum(){
+    var q=inv.querySelectorAll('input:not([data-use]):checked').length,u=inv.querySelectorAll('input[data-use]:checked').length,o=inv.querySelectorAll('.ojo').length,t=inv.querySelectorAll('.it').length;
+    res.innerHTML='<b>'+t+' textos</b> · '+o+' datos por confirmar · <b>'+q+'</b> marcados para quitar'+(u?' · <b>'+u+'</b> alternativas elegidas':'');
+  }
+  inv.addEventListener('change',function(e){
+    var it=e.target.closest('.it');if(!it)return;
+    if(!e.target.hasAttribute('data-use'))it.classList.toggle('off',e.target.checked);
+    if(e.target.checked)dec[it.dataset.k]=1;else delete dec[it.dataset.k];
+    try{localStorage.setItem(KEY,JSON.stringify(dec))}catch(x){}
+    sum();
+  });
+  document.getElementById('clr').onclick=function(){dec={};try{localStorage.removeItem(KEY)}catch(x){}
+    inv.querySelectorAll('input:checked').forEach(function(c){c.checked=false});inv.querySelectorAll('.it.off').forEach(function(i){i.classList.remove('off')});sum()};
+  document.getElementById('cp').onclick=function(){
+    var b=this,q=[],u=[],o=[];
+    inv.querySelectorAll('.it').forEach(function(it){
+      var c=it.querySelector('input'),n=it.dataset.g+' › '+it.dataset.h;
+      if(c.checked)(c.hasAttribute('data-use')?u:q).push('- '+n);
+      it.querySelectorAll('.ojo span').forEach(function(s){o.push('- '+n+': '+s.textContent.replace('Por confirmar. ',''))});
+    });
+    var t='RANCHO EL AÑIL · Decisiones sobre los textos\n\nQUITAR ('+q.length+')\n'+(q.join('\n')||'- Nada: se deja todo.')+'\n\nUSAR DE LAS ALTERNATIVAS ('+u.length+')\n'+(u.join('\n')||'- Ninguna.')+'\n\nPOR CONFIRMAR ('+o.length+')\n'+o.join('\n');
+    function ok(){var x=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=x},1800)}
+    function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  };
+  /* notas visibles u ocultas en las propuestas */
+  /* abrir la propuesta directo en la ficha */
+  inv.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){try{sessionStorage.setItem('anil-ficha',a.dataset.go)}catch(x){}}});
+  sum();
+})();
+</script>
+</body>
+</html>

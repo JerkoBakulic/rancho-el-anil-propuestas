@@ -30,10 +30,10 @@ const FOTOS=[
   ['carreta-atardecer','Carretas','Carreta antigua al atardecer'],
   ['carreta-azul','Carretas','Carreta con faroles en la hora azul'],
   ['mirador-amanecer','Naturaleza','Amanecer sobre la cordillera'],
-  ['mirador-picnic','Naturaleza','Picnic en el mirador'],
+  ['mirador-picnic','Naturaleza','Atardecer en el mirador'],
   ['jardin','Naturaleza','Jardines con la cordillera de fondo'],
   ['cabalgata','Naturaleza','Cabalgata por el sendero'],
-  ['canopy','Naturaleza','Canopy sobre el valle'],
+  ['canopy','Naturaleza','Tirolesa sobre el valle'],
   ['fogata','Naturaleza','Fogata bajo la Vía Láctea'],
   ['tenis','Naturaleza','Cancha de tenis iluminada'],
   ['pool','Naturaleza','Sala de pool, solo adultos'],
@@ -43,8 +43,11 @@ const FOTOS=[
   ['mesa-larga','Eventos','Evento al aire libre en la explanada'],
   ['inclusivo','Naturaleza','Trekking inclusivo en silla joëlette'],
 ];
+const MOM=(window.ANIL&&ANIL.momentos)?ANIL.momentos.fotos:[];
+const N_FOTOS=FOTOS.length;
+MOM.forEach(m=>FOTOS.push([m[0],'Momentos',m[1]]));
 function galeria(root,opt={}){
-  const cats=['Todas',...new Set(FOTOS.map(f=>f[1]))];
+  const cats=['Todas',...(MOM.length?['Momentos']:[]),...new Set(FOTOS.slice(0,N_FOTOS).map(f=>f[1]))];
   const bar=document.createElement('div');bar.className='g-chips';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Filtrar fotos');
   const grid=document.createElement('div');grid.className='g-grid';
   cats.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',i===0);b.onclick=()=>filtrar(c);bar.append(b)});
@@ -58,12 +61,12 @@ function galeria(root,opt={}){
   });
   const lim=opt.limit||12;let all=false;
   const more=document.createElement('button');more.type='button';more.className='g-more';
-  more.textContent='Ver las '+FOTOS.length+' fotos';more.onclick=()=>{all=true;filtrar('Todas')};
+  more.textContent='Ver las '+N_FOTOS+' fotos';more.onclick=()=>{all=true;filtrar('Todas')};
   root.append(bar,grid,more);
   let vis=FOTOS.map((_,i)=>i);
   function filtrar(c){
     [...bar.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===c));
-    vis=[];let n=0;/* grid order */[...grid.children].forEach(el=>{const ok=c==='Todas'||el.dataset.c===c;const cut=ok&&c==='Todas'&&!all&&n>=lim;el.hidden=!ok||cut;if(ok){n++;if(!cut)vis.push(+el.dataset.i)}});
+    vis=[];let n=0;/* grid order */[...grid.children].forEach(el=>{const ok=c==='Todas'?el.dataset.c!=='Momentos':el.dataset.c===c;const cut=ok&&c==='Todas'&&!all&&n>=lim;el.hidden=!ok||cut;if(ok){n++;if(!cut)vis.push(+el.dataset.i)}});
     more.hidden=all||c!=='Todas';
   }
   filtrar('Todas');

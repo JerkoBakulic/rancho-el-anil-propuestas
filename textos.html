@@ -103,7 +103,7 @@ em{font-style:italic;color:var(--blue)}
     <ul class="how">
       <li><h2>Dónde quedó cada cosa</h2><p>La historia va como línea de tiempo, después de turismo inclusivo. Cada servicio tiene su ficha en una sección con pestañas, para que la página siga siendo corta. Promociones, noticias, reseñas y la solicitud de reserva van hacia el final.</p></li>
       <li><h2>Qué hay que confirmar</h2><p>Los datos que no calzan con el sitio actual llevan una nota naranja. Solo se ven en esta página; el sitio no las muestra.</p></li>
-      <li><h2>Cómo decidir</h2><p>Marque «Quitar» en lo que no quiera publicar. Abajo se arma la lista para copiarla y enviarla; nada se borra hasta que lo confirmen.</p></li>
+      <li><h2>Cómo decidir</h2><p>Marque «Quitar» solo en lo que no quiera publicar: todo lo demás se deja. Al terminar, apriete «Copiar mis decisiones» y pegue el texto en WhatsApp; ahí va la lista de lo que se quita y de lo que se deja.</p></li>
     </ul>
   </div>
   <nav class="idx" aria-label="Secciones"><div class="wrap" id="idx"></div></nav>
@@ -174,7 +174,8 @@ em{font-style:italic;color:var(--blue)}
   var res=document.getElementById('res');
   function sum(){
     var q=inv.querySelectorAll('input:not([data-use]):checked').length,u=inv.querySelectorAll('input[data-use]:checked').length,o=inv.querySelectorAll('.ojo').length,t=inv.querySelectorAll('.it').length;
-    res.innerHTML='<b>'+t+' textos</b> · '+o+' datos por confirmar · <b>'+q+'</b> marcados para quitar'+(u?' · <b>'+u+'</b> alternativas elegidas':'');
+    var al=inv.querySelectorAll('input[data-use]').length;
+    res.innerHTML='<b>'+q+'</b> para quitar · <b>'+(t-al-q)+'</b> se dejan'+(u?' · <b>'+u+'</b> de «Sin usar» elegidos':'')+' · '+o+' datos por confirmar';
   }
   inv.addEventListener('change',function(e){
     var it=e.target.closest('.it');if(!it)return;
@@ -186,13 +187,13 @@ em{font-style:italic;color:var(--blue)}
   document.getElementById('clr').onclick=function(){dec={};try{localStorage.removeItem(KEY)}catch(x){}
     inv.querySelectorAll('input:checked').forEach(function(c){c.checked=false});inv.querySelectorAll('.it.off').forEach(function(i){i.classList.remove('off')});sum()};
   document.getElementById('cp').onclick=function(){
-    var b=this,q=[],u=[],o=[];
+    var b=this,q=[],u=[],o=[],d=[];
     inv.querySelectorAll('.it').forEach(function(it){
       var c=it.querySelector('input'),n=it.dataset.g+' › '+it.dataset.h;
-      if(c.checked)(c.hasAttribute('data-use')?u:q).push('- '+n);
+      if(c.checked)(c.hasAttribute('data-use')?u:q).push('- '+n);else if(!c.hasAttribute('data-use'))d.push('- '+n);
       it.querySelectorAll('.ojo span').forEach(function(s){o.push('- '+n+': '+s.textContent.replace('Por confirmar. ',''))});
     });
-    var t='RANCHO EL AÑIL · Decisiones sobre los textos\n\nQUITAR ('+q.length+')\n'+(q.join('\n')||'- Nada: se deja todo.')+'\n\nUSAR DE LAS ALTERNATIVAS ('+u.length+')\n'+(u.join('\n')||'- Ninguna.')+'\n\nPOR CONFIRMAR ('+o.length+')\n'+o.join('\n');
+    var t='RANCHO EL AÑIL · Decisiones sobre los textos\n\nTodo lo que no está en QUITAR se deja en el sitio tal como está.\n\nQUITAR ('+q.length+')\n'+(q.join('\n')||'- Nada: se deja todo.')+'\n\nSE DEJA ('+d.length+')\n'+(d.join('\n')||'- Nada.')+'\n\nUSAR DE LOS TEXTOS SIN USAR ('+u.length+')\n'+(u.join('\n')||'- Ninguno.')+'\n\nPOR CONFIRMAR ('+o.length+')\n'+o.join('\n');
     function ok(){var x=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=x},1800)}
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();

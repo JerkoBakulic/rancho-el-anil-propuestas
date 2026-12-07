@@ -221,6 +221,31 @@ em{font-style:italic}
   .g-lb figure{padding:60px 12px}
   .g-p,.g-n{top:auto;bottom:18px;margin:0}
 }
+/* separadores entre secciones */
+.ridge{display:block;line-height:0;background:var(--de);margin-bottom:-1px;overflow:hidden}
+.ridge svg{display:block;width:100%;height:clamp(54px,7vw,104px)}
+.ridge .r-f{fill:var(--a)}
+.ridge .r-b{fill:var(--a);opacity:.38;transform:translateY(calc(var(--p,0)*16px));will-change:transform}
+.ridge.flip svg{transform:scaleX(-1)}
+.sep{display:flex;align-items:center;gap:18px;color:var(--blue);margin-bottom:var(--sec)}
+.sep i{flex:1;height:1px;background:var(--line);transform:scaleX(0);transition:transform 1.3s var(--ease) .1s}
+.sep i:first-child{transform-origin:right}.sep i:last-child{transform-origin:left}
+.sep svg{width:44px;height:20px;flex:none;opacity:0;transform:translateY(6px);transition:opacity .7s .5s,transform .9s var(--ease) .5s}
+.js .sep.rv{opacity:1;transform:none}
+.sep.in i{transform:scaleX(1)}.sep.in svg{opacity:1;transform:none}
+html:not(.js) .sep i{transform:scaleX(1)}html:not(.js) .sep svg{opacity:1;transform:none}
+/* efectos: tarjetas en cascada, cifras que cuentan y menú que marca la sección */
+.js .day.rv,.js .k-formas.rv{opacity:1;transform:none}
+.js .day.rv .dc,.js .k-formas.rv>a{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--n,0)*90ms)}
+.js .day.rv.in .dc,.js .k-formas.rv.in>a{opacity:1;transform:none}
+.day .dc:nth-child(2),.k-formas>a:nth-child(2){--n:1}.day .dc:nth-child(3),.k-formas>a:nth-child(3){--n:2}.day .dc:nth-child(4),.k-formas>a:nth-child(4){--n:3}.day .dc:nth-child(5){--n:4}
+.nums b{font-variant-numeric:tabular-nums}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.links a.on{color:#fff}.links a.on::after,.links a:hover::after{transform:scaleX(1)}
+@media(max-width:1180px){.links a::after{display:none}.links a.on{color:var(--sky)}}
+.prog{position:fixed;left:0;top:52px;z-index:60;height:2px;width:100%;background:var(--sky);transform:scaleX(var(--sc,0));transform-origin:left;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sep i{transform:scaleX(1)}.sep svg{opacity:1;transform:none}.js .day.rv .dc,.js .k-formas.rv>a{opacity:1;transform:none}.ridge .r-b{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -230,6 +255,7 @@ em{font-style:italic}
   <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
+<div class="prog" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#" class="brand" aria-label="Rancho El Añil, inicio"><img src="img/logo.png" alt="Rancho El Añil"></a>
@@ -279,6 +305,7 @@ em{font-style:italic}
   </div>
 </section>
 
+<div class="ridge" style="--de:var(--night);--a:var(--night2)" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="r-b" d="M0,120 L0,60 L90,40 L170,66 L250,24 L320,56 L400,18 L470,50 L560,30 L640,62 L720,14 L790,44 L880,22 L960,58 L1040,26 L1120,54 L1200,10 L1270,40 L1360,20 L1440,44 L1440,120 Z"/><path class="r-f" d="M0,120 L0,84 L70,70 L130,88 L210,52 L262,74 L330,38 L384,66 L450,58 L520,90 L600,62 L668,80 L742,34 L800,60 L862,48 L930,82 L1010,56 L1076,76 L1150,30 L1212,58 L1280,46 L1350,78 L1440,60 L1440,120 Z"/></svg></div>
 <section class="svc sec" id="servicios">
   <div class="wrap">
     <div class="head rv"><h2 class="h2">Servicios</h2><p>Todo dentro del rancho, sin tomar el auto.</p></div>
@@ -340,8 +367,10 @@ em{font-style:italic}
   </div>
 </section>
 
+<div class="ridge flip" style="--de:var(--night2);--a:var(--night)" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="r-b" d="M0,120 L0,60 L90,40 L170,66 L250,24 L320,56 L400,18 L470,50 L560,30 L640,62 L720,14 L790,44 L880,22 L960,58 L1040,26 L1120,54 L1200,10 L1270,40 L1360,20 L1440,44 L1440,120 Z"/><path class="r-f" d="M0,120 L0,84 L70,70 L130,88 L210,52 L262,74 L330,38 L384,66 L450,58 L520,90 L600,62 L668,80 L742,34 L800,60 L862,48 L930,82 L1010,56 L1076,76 L1150,30 L1212,58 L1280,46 L1350,78 L1440,60 L1440,120 Z"/></svg></div>
 <section class="sec k" id="detalle" data-k="detalle"></section>
 
+<div class="ridge" style="--de:var(--night);--a:var(--paper)" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="r-b" d="M0,120 L0,60 L90,40 L170,66 L250,24 L320,56 L400,18 L470,50 L560,30 L640,62 L720,14 L790,44 L880,22 L960,58 L1040,26 L1120,54 L1200,10 L1270,40 L1360,20 L1440,44 L1440,120 Z"/><path class="r-f" d="M0,120 L0,84 L70,70 L130,88 L210,52 L262,74 L330,38 L384,66 L450,58 L520,90 L600,62 L668,80 L742,34 L800,60 L862,48 L930,82 L1010,56 L1076,76 L1150,30 L1212,58 L1280,46 L1350,78 L1440,60 L1440,120 Z"/></svg></div>
 <div class="light">
 <section class="sec">
   <div class="wrap">
@@ -372,6 +401,7 @@ em{font-style:italic}
 
 <section class="sec k" id="promociones" data-k="promos" style="padding-top:0"></section>
 
+<div class="wrap"><div class="sep rv" aria-hidden="true"><i></i><svg viewBox="0 0 44 20"><path d="M2 18 14 5l6 7 6-10 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></div></div>
 <section class="sec" id="galeria" style="padding-top:0">
   <div class="wrap">
     <div class="head rv"><h2 class="h2">Así se vive El Añil</h2><p>Hostería, cabañas, piscinas, spa, carretas y naturaleza.</p></div>
@@ -392,10 +422,13 @@ em{font-style:italic}
   </div>
 </section>
 
+<div class="wrap"><div class="sep rv" aria-hidden="true"><i></i><svg viewBox="0 0 44 20"><path d="M2 18 14 5l6 7 6-10 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></div></div>
 <section class="sec k" id="historia" data-k="historia" style="padding-top:0"></section>
 
+<div class="wrap"><div class="sep rv" aria-hidden="true"><i></i><svg viewBox="0 0 44 20"><path d="M2 18 14 5l6 7 6-10 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></div></div>
 <section class="sec k" id="noticias" data-k="noticias" style="padding-top:0"></section>
 </div>
+<div class="ridge flip" style="--de:var(--paper);--a:var(--night)" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="r-b" d="M0,120 L0,60 L90,40 L170,66 L250,24 L320,56 L400,18 L470,50 L560,30 L640,62 L720,14 L790,44 L880,22 L960,58 L1040,26 L1120,54 L1200,10 L1270,40 L1360,20 L1440,44 L1440,120 Z"/><path class="r-f" d="M0,120 L0,84 L70,70 L130,88 L210,52 L262,74 L330,38 L384,66 L450,58 L520,90 L600,62 L668,80 L742,34 L800,60 L862,48 L930,82 L1010,56 L1076,76 L1150,30 L1212,58 L1280,46 L1350,78 L1440,60 L1440,120 Z"/></svg></div>
 
 <section class="sec k" data-k="voces"></section>
 
@@ -458,6 +491,27 @@ f.addEventListener('submit',e=>{e.preventDefault();const fmt=v=>v.split('-').rev
   window.open('https://reservas.ranchoelanil.y1.cl/hospedar/book.html#!/Rooms/date_from:'+fmt(f.in.value)+'/date_to:'+fmt(f.out.value)+'/guests:'+f.n.value,'_blank','noopener')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// efectos: cifras que cuentan, cordillera con profundidad, avance de lectura y sección activa en el menú
+(()=>{
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nums=document.querySelector('.nums');
+  if(nums&&!quieto){
+    const bs=[...nums.querySelectorAll('b')].map(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);return m?{b,n:+m[1],s:m[2]}:null}).filter(Boolean);
+    bs.forEach(x=>x.b.textContent='0'+x.s);
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),D=1500;
+      const paso=t=>{const k=Math.min(1,(t-t0)/D),v=1-Math.pow(1-k,4);bs.forEach(x=>x.b.textContent=Math.round(x.n*v)+x.s);if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)}),{threshold:.4}).observe(nums);
+  }
+  const ridges=[...document.querySelectorAll('.ridge')],prog=document.querySelector('.prog');let t=false;
+  const cuadro=()=>{t=false;const vh=innerHeight;
+    if(!quieto)ridges.forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)return;r.style.setProperty('--p',((b.top+b.height/2-vh/2)/vh).toFixed(3))});
+    prog.style.setProperty('--sc',(scrollY/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4))};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(cuadro)}},{passive:true});addEventListener('resize',cuadro);cuadro();
+  const enl=[...document.querySelectorAll('.links a[href^="#"]')],secs=enl.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+  const marca=()=>{const y=scrollY+innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top+scrollY<=y)k=Math.max(k,i)});
+    let mejor=-1,top=-1;secs.forEach((s,i)=>{if(!s)return;const p=s.getBoundingClientRect().top+scrollY;if(p<=y&&p>top){top=p;mejor=i}});
+    enl.forEach((a,i)=>a.classList.toggle('on',i===mejor))};
+  addEventListener('scroll',marca,{passive:true});marca();
+})();
 </script>
 <script src="effects.js"></script>
 </body>

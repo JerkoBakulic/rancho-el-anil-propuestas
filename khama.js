@@ -105,6 +105,11 @@
   '.k-news article h3{font-size:clamp(27px,2.7vw,40px);line-height:1.06;margin:6px 0 14px}'+
   '.k-news article p{color:var(--k-mute);max-width:66ch}'+
   '.k-news article p+p{margin-top:12px}'+
+  '.k-news article h4{font:var(--k-h4w,500) clamp(21px,1.8vw,25px)/1.15 var(--k-disp);margin:36px 0 14px}'+
+  '.k-nfotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}'+
+  '.k-nfotos a{display:block;aspect-ratio:4/3;border-radius:calc(var(--k-r)*.5);overflow:hidden;background:var(--k-card)}'+
+  '.k-nfotos img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}'+
+  '.k-nfotos a:hover img{transform:scale(1.04)}'+
   '.k-promo{display:grid;grid-template-columns:1fr auto;gap:18px clamp(24px,5vw,72px);align-items:center;padding:clamp(22px,3vw,40px);border-radius:var(--k-r);background:var(--k-card);box-shadow:var(--k-shadow,none)}'+
   '.k-promo h2{font-size:clamp(30px,3.2vw,46px);line-height:1.03}'+
   '.k-promo p{color:var(--k-mute);margin-top:10px;max-width:62ch}'+
@@ -229,13 +234,12 @@
   R.noticias=function(el){
     var N=A.noticias;
     el.innerHTML='<div class="wrap"><div class="k-news"><div class="rv"><h2 class="h2">'+N.titulo+'</h2><p class="k-lead">'+N.intro+'</p></div><div class="rv">'+
-      N.notas.map(function(n){return '<article><small>'+n.tag+'</small><h3>'+n.h+'</h3>'+ps(n.p)+ojo(n.ojo)+'</article>'}).join('')+'</div></div></div>';
+      N.notas.map(function(n){return '<article><small>'+n.tag+'</small><h3>'+n.h+'</h3>'+ps(n.p)+ojo(n.ojo)+(n.fotos?'<h4>'+n.fotosH+'</h4><div class="k-nfotos">'+n.fotos.map(function(f){return '<a href="img/noticias/'+f[0]+'" target="_blank" rel="noopener"><img src="img/noticias/'+f[0]+'" alt="'+f[1]+'" loading="lazy"></a>'}).join('')+'</div>':'')+'</article>'}).join('')+'</div></div></div>';
   };
 
   R.promos=function(el){
     var P=A.promos;
-    el.innerHTML='<div class="wrap"><div class="k-promo rv"><div><h2>'+P.titulo+'</h2><p>'+P.intro+'</p><p class="k-nota">'+P.nota+'</p>'+ojo(P.ojo)+'</div>'+
-      '<a class="k-btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quisiera saber qué promociones tienen vigentes.')+'" target="_blank" rel="noopener">Consultar promociones '+AR+'</a></div></div>';
+    el.innerHTML='<div class="wrap"><div class="k-promo rv"><div><h2>'+P.titulo+'</h2><p>'+P.intro+'</p>'+(P.nota?'<p class="k-nota">'+P.nota+'</p>':'')+ojo(P.ojo)+'</div></div></div>';
   };
 
   R.voces=function(el){

@@ -146,14 +146,14 @@ em{font-style:italic;color:var(--blue)}
     G.push(g);
   });
 
-  G.push({id:'promociones',titulo:'Promociones',href:'index.html#promociones',nota:'Franja después del Full Day.',items:[{k:'pr',h:'Título y condiciones',tx:'<p><strong>'+plain(A.promos.titulo)+'</strong></p><p>'+A.promos.intro+'</p><p>'+A.promos.nota+'</p>',ojos:[A.promos.ojo]}]});
+  G.push({id:'promociones',titulo:'Promociones',href:'index.html#promociones',nota:'Franja después del Full Day.',items:[{k:'pr',h:'Título y condiciones',tx:'<p><strong>'+plain(A.promos.titulo)+'</strong></p><p>'+A.promos.intro+'</p>'}]});
   G.push({id:'noticias',titulo:'Noticias',href:'index.html#noticias',nota:'Después de turismo inclusivo, porque la única noticia trata de ese tema.',items:[{k:'n-tit',h:'Título y presentación',tx:'<p><strong>'+plain(A.noticias.titulo)+'</strong></p><p>'+A.noticias.intro+'</p>'}].concat(A.noticias.notas.map(function(n,i){return {k:'n'+i,h:n.tag,tx:'<p><strong>'+n.h+'</strong></p>'+P(n.p),ojos:n.ojo?[n.ojo]:[]}}))});
   G.push({id:'resenas',titulo:'Reseñas',href:'index.html#plan',nota:'Franja breve antes de la solicitud de reserva.',items:A.voces.map(function(v,i){return {k:'v'+i,h:'Reseña '+(i+1),tx:'<p>'+v[0]+'</p><p>— '+v[1]+'</p>',ojos:i?[]:[A.vocesOjo]}})});
   var Pl=A.plan;
   G.push({id:'solicitud',titulo:'Solicitud de reserva',href:'index.html#plan',nota:'Sección nueva antes del contacto. El formulario arma un mensaje de WhatsApp; no guarda datos.',items:[
     {k:'p-tit',h:'Título y presentación',tx:'<p><strong>'+plain(Pl.titulo)+'</strong></p><p>'+Pl.intro+'</p>'},
     {k:'p-form',h:'Formulario',tx:'<p><strong>'+Pl.formH+'</strong></p><p>'+Pl.formP+'</p><p>Campos: nombre, llegada, salida, personas, experiencia, email y teléfono.</p>'},
-    {k:'p-llegar',h:'Cómo llegar',tx:'<p>'+Pl.llegar+'</p>',ojos:[Pl.llegarOjo]},
+    {k:'p-llegar',h:'Cómo llegar',tx:'<p>'+Pl.llegar+'</p>'},
     {k:'p-datos',h:'El rancho en datos',tx:L(Pl.datos.map(function(d){return d[0]+'<b>'+d[1]+'</b>'}))}]});
   G.push({id:'alternativas',titulo:'Sin usar',alt:true,nota:'Textos que compiten con uno que ya está en el diseño. Quedan guardados; marque «Usar» si prefieren alguno.',items:A.alternativas.map(function(a,i){return {k:'a'+i,h:a[0],tx:'<p>'+a[1]+'</p><p>'+a[2]+'</p>'}})});
 

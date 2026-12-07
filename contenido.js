@@ -116,13 +116,13 @@ window.ANIL = {
         bajada: 'Piscina familiar al aire libre, piscina temperada con hidromasaje y una zona infantil con juegos acuáticos. Todo bajo el cielo del Cajón del Maipo.',
         sub: 'Para todo el año, para toda la familia.',
         p: ['Contamos con múltiples espacios acuáticos: una piscina familiar al aire libre con bordes orgánicos de piedra natural, una piscina temperada cubierta disponible todo el año, una zona infantil con juegos acuáticos y una piscina pequeña exclusiva para los más chicos.',
-            'Todas las áreas cuentan con sillas, quitasol y bar en terraza de piscina (temporada de verano) con música amena. El acceso está incluido para huéspedes de cabañas, hostería y visitantes con Full Day.'],
+            'Todas las áreas cuentan con sillas, quitasol y, solo en temporada de verano, bar en la terraza de la piscina con música amena. El acceso está incluido para huéspedes de cabañas, hostería y visitantes con Full Day.'],
         datosH: 'Horarios de piscinas',
         datos: [['Piscina familiar', '10:30 a 18:00 h'],
                 ['Piscina temperada, visitantes', '10:30 a 18:00 h, todo el año'],
                 ['Piscina temperada, huéspedes', '10:00 a 22:00 h, todo el año'],
                 ['Zona infantil', '10:30 a 18:00 h'],
-                ['Bar de piscina', '11:30 a 21:00 h', 'El sitio actual no nombra un bar de piscina.']],
+                ['Bar de piscina (solo en temporada de verano)', '11:30 a 21:00 h']],
         fotosH: 'Momentos junto al agua.',
         fotos: [['piscina-dia', 'Agua de cordillera'], ['piscina-tobogan', 'Espacios para disfrutar'], ['domo', 'Agua eco termal'], ['domo-familia', 'Relajo familiar'], ['piscina-noche', 'Descanso puro y relajante'], ['piscina-vapor', 'Espacios abiertos'], ['jardin', 'Tranquilidad siempre']],
         cta: ['Consultar por las piscinas', 'Full Day'] },
@@ -211,9 +211,7 @@ window.ANIL = {
 
   promos: {
     titulo: 'Promociones <em>de temporada</em>.',
-    intro: 'Paquetes cuidadosamente armados para que tu próxima escapada se sienta aún más generosa.',
-    nota: 'Promociones sujetas a disponibilidad. No acumulables con otros descuentos o convenios. Tarifas vigentes para la temporada actual.',
-    ojo: 'En khamailion esta página está vacía: solo trae el título y las condiciones. Faltan las promociones.'
+    intro: 'Pronto descubrirás sorpresas.'
   },
 
   noticias: {
@@ -223,7 +221,10 @@ window.ANIL = {
       p: ['Al igual que en la versión 2025, una vez más Rancho El Añil fue parte fundamental del Encuentro Nacional de Turismo Inclusivo y Accesible ENTIA 2026. El seminario se realizó el 18 de noviembre de 2026, en el Campus Occidente de la Facultad de Medicina de la Universidad de Chile, comuna de Quinta Normal.',
           'El encuentro se desarrolló bajo la metodología Living Lab (Laboratorio Vivo), un espacio de co-creación en tiempo real guiado por la premisa «Nada sobre nosotros sin nosotros», donde las personas en situación de discapacidad actúan como consultores expertos.',
           'Gracias a su compromiso social, Rancho El Añil fue un actor fundamental para co-diseñar soluciones prácticas y prototipos funcionales para el rubro turístico.'],
-      ojo: 'Se pasó a pasado porque el encuentro ya ocurrió. Las dos fotos de «ENTIA 2026 en imágenes» son de khamailion; faltan fotos propias.' }]
+      fotosH: 'ENTIA 2026 en imágenes.',
+      fotos: [['entia-1.jpg', 'Participantes del Encuentro Nacional de Turismo Inclusivo y Accesible ENTIA 2026 frente al panel del encuentro'],
+              ['entia-2.jpg', 'Panel de ENTIA 2026 con Rancho El Añil entre los organizadores'],
+              ['entia-3.jpg', 'Certificado de Compromiso Inicial Turismo Accesible otorgado por SERNATUR a Rancho El Añil']] }]
   },
 
   pie: { texto: 'Un refugio en la cordillera del Cajón del Maipo, a 11 km de Las Vizcachas. Naturaleza, aventura, descanso o relajación en más de 20 hectáreas.', firma: 'Rancho El Añil · Centro Turístico · Cajón del Maipo, Chile' },
@@ -243,8 +244,7 @@ window.ANIL = {
     formH: 'Cuéntanos tu plan y preparamos la mejor opción.',
     formP: 'Completa el formulario con tus fechas y tipo de experiencia. Uno de nuestros coordinadores te contactará con disponibilidad, tarifas y recomendaciones personalizadas.',
     llegarH: 'Cómo llegar',
-    llegar: 'Por la Ruta G-25 Camino al Volcán, a 11 km de Las Vizcachas. Entrada señalizada al costado derecho de la ruta, en la localidad de El Manzano.',
-    llegarOjo: 'El sitio actual dice «a mano izquierda del camino principal»; aquí dice «costado derecho». Falta confirmar el lado.',
+    llegar: 'Por la Ruta G-25 Camino al Volcán, a 11 km de Las Vizcachas. Subiendo desde Santiago, la entrada está señalizada a mano izquierda de la ruta, en la localidad de El Manzano.',
     datos: [['Altura', '980 m sobre el nivel del mar'], ['Terreno', 'Más de 20 hectáreas de naturaleza'], ['Restaurante', '250 personas'], ['Salones', '3 para reuniones']],
     personas: ['2 adultos', '2 adultos + 1 niño', '2 adultos + 2 niños', '4 adultos', 'Grupo / Empresa'],
     experiencias: ['Cabaña', 'Habitación / Hostería', 'Full Day', 'Seminario / Evento', 'Cena en restaurante', 'Spa', 'Programas y aventuras']

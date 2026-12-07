@@ -34,7 +34,6 @@ const FOTOS=[
   ['jardin','Naturaleza','Jardines con la cordillera de fondo'],
   ['cabalgata','Naturaleza','Cabalgata por el sendero'],
   ['canopy','Naturaleza','Tirolesa sobre el valle'],
-  ['fogata','Naturaleza','Fogata bajo la Vía Láctea'],
   ['tenis','Naturaleza','Cancha de tenis iluminada'],
   ['pool','Naturaleza','Sala de pool, solo adultos'],
   ['gala','Eventos','Salón de eventos en cena de gala'],

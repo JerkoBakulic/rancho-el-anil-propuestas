@@ -69,7 +69,7 @@ window.ANIL = {
                  li: ['Ropa de cama y toallas', 'Cocina equipada (menaje, utensilios, refrigerador)', 'Calefaccionadas', 'Wi-Fi y TV', 'Acceso a piscinas, áreas deportivas y senderos', 'Estacionamiento privado'] },
         ojo: 'El sitio actual habla de 14 cabañas y 13 habitaciones; aquí dice 26 cabañas. Confirmar también chimenea y terraza privada en todas.',
         fotosH: 'Descubre cada rincón.',
-        fotos: [['cabana-guirnaldas', 'Un refugio entre montañas'], ['jardin', 'Conexión con el paisaje'], ['cabana-desayuno', 'Descanso natural'], ['mirador-picnic', 'Espacios para compartir'], ['cabana-living', 'Comodidad auténtica'], ['fogata', 'Calidez en cada detalle']],
+        fotos: [['cabana-guirnaldas', 'Un refugio entre montañas'], ['jardin', 'Conexión con el paisaje'], ['cabana-desayuno', 'Descanso natural'], ['mirador-picnic', 'Espacios para compartir'], ['cabana-living', 'Comodidad auténtica'], ['lobby-lectura', 'Calidez en cada detalle']],
         cta: ['Consultar por una cabaña', 'Cabaña'], reserva: true },
 
       { id: 'habitaciones', tab: 'Habitaciones', foto: 'hab-velas.jpg', alt: 'Habitación matrimonial de la hostería',
@@ -149,7 +149,7 @@ window.ANIL = {
         datos: [['Senderismo, por persona', '$9.500'], ['Tirolesa, por persona', '$14.000'], ['Reserva', 'Previa']],
         ojo: 'La lista de valores solo trae senderismo y tirolesa. Confirmar escalada en roca, cabalgatas con alojamiento y expediciones privadas.',
         fotosH: 'Vive la aventura.',
-        fotos: [['inclusivo', 'Turismo inclusivo'], ['mirador-amanecer', 'Rutas para descubrir'], ['canopy', 'Desafíos en plena naturaleza'], ['mirador-picnic', 'Experiencias para compartir'], ['fogata', 'Aventuras en familia o con amigos'], ['jardin', 'Momentos inolvidables'], ['carreta-atardecer', 'Nuevas experiencias']],
+        fotos: [['inclusivo', 'Turismo inclusivo'], ['mirador-amanecer', 'Rutas para descubrir'], ['canopy', 'Desafíos en plena naturaleza'], ['mirador-picnic', 'Experiencias para compartir'], ['carreta-verde', 'Aventuras en familia o con amigos'], ['jardin', 'Momentos inolvidables'], ['carreta-atardecer', 'Nuevas experiencias']],
         cta: ['Reservar una actividad', 'Programas y aventuras'] },
 
       { id: 'entretencion', tab: 'Entretención', foto: 'tenis.jpg', alt: 'Cancha de tenis iluminada de noche',

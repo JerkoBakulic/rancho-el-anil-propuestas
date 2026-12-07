@@ -195,7 +195,7 @@
     var hitos=H.capitulos.filter(function(c){return c.hito}),sueltos=H.capitulos.filter(function(c){return !c.hito});
     var linea='<ol class="k-tl">'+hitos.map(function(c){return '<li class="rv"><p class="k-hito">'+c.hito+'</p><div class="k-tlc"><h3>'+c.h+'</h3>'+cuerpo(c)+'</div></li>'}).join('')+'</ol>';
     var ar={'archivo-1.jpg':1.316,'archivo-2.jpg':1.528,'archivo-3.jpg':.656,'archivo-4.jpg':1.542,'archivo-5.jpg':1.735,'archivo-6.jpg':1.423,'archivo-7.jpg':1.44};
-    function fig(f){return '<a href="img/historia/'+f[0]+'" target="_blank" rel="noopener" style="flex:'+ar[f[0]]+' 1 0;aspect-ratio:'+ar[f[0]]+'"><img src="img/historia/'+f[0]+'" alt="'+f[1]+'" loading="lazy"></a>'}
+    function fig(f){return '<a href="img/historia/'+f[0]+'" style="flex:'+ar[f[0]]+' 1 0;aspect-ratio:'+ar[f[0]]+'"><img src="img/historia/'+f[0]+'" alt="'+f[1]+'" loading="lazy"></a>'}
     var F=H.archivo.fotos;
     el.innerHTML='<div class="wrap">'+
       '<div class="k-top rv"><div><h2 class="h2">'+H.titulo+'</h2><p class="k-lead">'+H.intro+'</p></div>'+
@@ -239,7 +239,7 @@
   R.noticias=function(el){
     var N=A.noticias;
     el.innerHTML='<div class="wrap"><div class="k-news"><div class="rv"><h2 class="h2">'+N.titulo+'</h2><p class="k-lead">'+N.intro+'</p></div><div class="rv">'+
-      N.notas.map(function(n){return '<article><small>'+n.tag+'</small><h3>'+n.h+'</h3>'+ps(n.p)+ojo(n.ojo)+(n.fotos?'<h4>'+n.fotosH+'</h4><div class="k-nfotos">'+n.fotos.map(function(f){return '<a href="img/noticias/'+f[0]+'" target="_blank" rel="noopener"><img src="img/noticias/'+f[0]+'" alt="'+f[1]+'" loading="lazy"></a>'}).join('')+'</div>':'')+'</article>'}).join('')+'</div></div></div>';
+      N.notas.map(function(n){return '<article><small>'+n.tag+'</small><h3>'+n.h+'</h3>'+ps(n.p)+ojo(n.ojo)+(n.fotos?'<h4>'+n.fotosH+'</h4><div class="k-nfotos">'+n.fotos.map(function(f){return '<a href="img/noticias/'+f[0]+'"><img src="img/noticias/'+f[0]+'" alt="'+f[1]+'" loading="lazy"></a>'}).join('')+'</div>':'')+'</article>'}).join('')+'</div></div></div>';
   };
 
   R.promos=function(el){
@@ -284,6 +284,45 @@
   };
 
   [].slice.call(document.querySelectorAll('[data-k]')).forEach(function(el){var r=R[el.getAttribute('data-k')];if(r)r(el)});
+
+  /* visor: las fotos de archivo y de noticias se amplían sobre la misma página y se vuelve con Cerrar, Esc o un clic afuera */
+  (function(){
+    var ic=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
+    var s2=document.createElement('style');
+    s2.textContent='.k-lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max-width:100vw;max-height:100vh;overflow:hidden}'+
+      '.k-lb::backdrop{background:rgba(6,14,30,.95)}'+
+      '.k-lb[open]{animation:kLb .4s cubic-bezier(.16,1,.3,1)}@keyframes kLb{from{opacity:0;transform:scale(.97)}}'+
+      '.k-lb figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 84px 28px;margin:0}'+
+      '.k-lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:6px;background:#0b1830}'+
+      '.k-lb figcaption{color:rgba(255,255,255,.86);font-size:14px;line-height:1.4;text-align:center;max-width:60ch}'+
+      '.k-lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}'+
+      '.k-lb button:hover{background:rgba(255,255,255,.28)}.k-lb button:focus-visible{outline:2px solid #fff;outline-offset:2px}'+
+      '.k-lb button svg{width:22px;height:22px}.k-lb button[hidden]{display:none}'+
+      '.k-lbx{top:18px;right:18px}.k-lbp{left:18px;top:50%;margin-top:-26px}.k-lbn{right:18px;top:50%;margin-top:-26px}'+
+      '.k-arch a,.k-nfotos a{cursor:zoom-in}'+
+      '@media(max-width:900px){.k-lb figure{padding:64px 12px 84px}.k-lbp,.k-lbn{top:auto;bottom:18px;margin:0}}'+
+      '@media(prefers-reduced-motion:reduce){.k-lb[open]{animation:none}}';
+    document.head.appendChild(s2);
+    var d=document.createElement('dialog');d.className='k-lb';d.setAttribute('aria-label','Foto ampliada');
+    d.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>'+
+      '<button type="button" class="k-lbx" aria-label="Cerrar y volver">'+ic('M6 6l12 12M18 6 6 18')+'</button>'+
+      '<button type="button" class="k-lbp" aria-label="Foto anterior">'+ic('M15 5l-7 7 7 7')+'</button>'+
+      '<button type="button" class="k-lbn" aria-label="Foto siguiente">'+ic('M9 5l7 7-7 7')+'</button>';
+    document.body.appendChild(d);
+    var im=d.querySelector('img'),cap=d.querySelector('figcaption'),bp=d.querySelector('.k-lbp'),bn=d.querySelector('.k-lbn'),grupo=[],pos=0;
+    function ver(i){pos=(i+grupo.length)%grupo.length;var a=grupo[pos],t=a.querySelector('img');im.src=a.getAttribute('href');im.alt=t?t.alt:'';
+      cap.textContent=(t?t.alt:'')+(grupo.length>1?'  ·  '+(pos+1)+' / '+grupo.length:'');bp.hidden=bn.hidden=grupo.length<2}
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('.k-arch a,.k-nfotos a');
+      if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!d.showModal)return;
+      e.preventDefault();grupo=[].slice.call(a.closest('.k-arch,.k-nfotos').querySelectorAll('a'));ver(grupo.indexOf(a));d.showModal();
+    });
+    d.querySelector('.k-lbx').onclick=function(){d.close()};
+    bp.onclick=function(){ver(pos-1)};bn.onclick=function(){ver(pos+1)};
+    d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='FIGURE')d.close()});
+    d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')ver(pos-1);if(e.key==='ArrowRight')ver(pos+1)});
+    d.addEventListener('close',function(){im.removeAttribute('src');if(grupo[pos])grupo[pos].focus()});
+  })();
 
   /* llegada desde el inventario de textos: abre la ficha pedida */
   try{var go=sessionStorage.getItem('anil-ficha');if(go&&selFicha){selFicha(go);sessionStorage.removeItem('anil-ficha')}}catch(e){}

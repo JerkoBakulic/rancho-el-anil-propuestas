@@ -84,6 +84,8 @@
   '.k-btn svg{width:15px;height:15px;transition:transform .3s cubic-bezier(.16,1,.3,1)}'+
   '.k-btn:hover svg{transform:translateX(3px)}'+
   '.k-tira{grid-column:1/-1;min-width:0}.k-tira h4{margin-top:0}'+
+  '.k-acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:32px}.k-acc .k-btn{margin-top:0}'+
+  '.k-lnk{color:var(--k-acc);font-size:14.5px;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .25s}.k-lnk:hover{text-decoration-color:currentColor}'+
   '.k-fotos{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--k-line) transparent}'+
   '.k-fotos figure{flex:none}'+
   '.k-fotos img{height:clamp(120px,12vw,168px);width:auto;border-radius:calc(var(--k-r)*.5);display:block}'+
@@ -217,7 +219,9 @@
       var L=f.lista?'<h4>'+f.lista.h+'</h4><ul class="k-ul">'+f.lista.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'';
       var listaIzq=f.lista&&f.datos&&(f.tablas||[]).length===1; /* equilibra columnas cuando la derecha ya lleva datos y una tabla */
       if(listaIzq)main+=L;
-      main+='<div><a class="k-btn" href="#plan" data-exp="'+f.cta[1]+'">'+f.cta[0]+' '+AR+'</a></div>';
+      main+=f.reserva&&A.motor
+        ?'<div class="k-acc"><a class="k-btn" href="'+A.motor+'#!/Search" target="_blank" rel="noopener">Reservar en línea '+AR+'</a><a class="k-lnk" href="#plan" data-exp="'+f.cta[1]+'">'+f.cta[0]+'</a></div>'
+        :'<div><a class="k-btn" href="#plan" data-exp="'+f.cta[1]+'">'+f.cta[0]+' '+AR+'</a></div>';
       var side='<div class="k-ph"><img src="img/'+f.foto+'" alt="'+f.alt+'" loading="lazy"></div>';
       if(f.datos)side+=(f.datosH?'<h4>'+f.datosH+'</h4>':'')+'<ul class="k-kv'+(f.datosH?' k-kv0':'')+'">'+f.datos.map(function(d){return '<li><span>'+d[0]+'</span><b>'+d[1]+'</b>'+ojo(d[2])+'</li>'}).join('')+'</ul>';
       side+=T.join('');

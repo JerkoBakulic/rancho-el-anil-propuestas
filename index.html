@@ -262,9 +262,9 @@ em{font-style:italic}
         <label>Llegada<input type="date" name="in" required></label>
         <label>Salida<input type="date" name="out" required></label>
       </div>
-      <label>Huéspedes<select name="n"><option>2 adultos</option><option>1 adulto</option><option>3 personas</option><option>4 personas</option><option>5 a 6 personas</option><option>7 a 10 personas</option></select></label>
-      <button class="btn btn-w" type="submit">Consultar por WhatsApp <svg><use href="#ar"/></svg></button>
-      <small>Atención de martes a domingo, 09:00 a 18:00</small>
+      <label>Huéspedes<select name="n"><option value="1">1 persona</option><option value="2" selected>2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option><option value="9">9 personas</option><option value="10">10 personas</option></select></label>
+      <button class="btn btn-w" type="submit">Ver disponibilidad <svg><use href="#ar"/></svg></button>
+      <small>Se abre el sistema de reservas en línea. ¿Dudas? <a href="#plan" style="text-decoration:underline;text-underline-offset:3px">Escríbenos</a></small>
     </form>
   </div>
 </section>
@@ -450,12 +450,12 @@ function sel(i,focus){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i)
 tl.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
   if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%tabs.length,1)}
   if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+tabs.length)%tabs.length,1)}});
-// booking → WhatsApp
+// reserva → motor de reservas en línea (se abre con fechas y huéspedes ya cargados)
 const f=document.getElementById('book');const today=new Date().toISOString().slice(0,10);
 f.in.min=today;f.out.min=today;
 f.in.addEventListener('change',()=>{f.out.min=f.in.value;if(f.out.value&&f.out.value<=f.in.value)f.out.value=''});
-f.addEventListener('submit',e=>{e.preventDefault();const fmt=v=>v.split('-').reverse().join('/');
-  window.open('https://wa.me/56978985394?text='+encodeURIComponent('Hola, quisiera consultar disponibilidad del '+fmt(f.in.value)+' al '+fmt(f.out.value)+' para '+f.n.value+'.'),'_blank','noopener')});
+f.addEventListener('submit',e=>{e.preventDefault();const fmt=v=>v.split('-').reverse().join('-');
+  window.open('https://reservas.ranchoelanil.y1.cl/hospedar/book.html#!/Rooms/date_from:'+fmt(f.in.value)+'/date_to:'+fmt(f.out.value)+'/guests:'+f.n.value,'_blank','noopener')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>

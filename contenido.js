@@ -39,6 +39,9 @@ window.ANIL = {
     }
   },
 
+  /* Motor de reservas en línea que ya usa el Rancho (solo alojamiento). */
+  motor: 'https://reservas.ranchoelanil.y1.cl/hospedar/book.html',
+
   detalle: {
     titulo: 'Un destino, <em>mil momentos</em>.',
     intro: 'Ya sea una escapada en pareja, un fin de semana familiar, una cena memorable o un seminario corporativo — en El Añil encontrarás el escenario perfecto.',
@@ -67,7 +70,7 @@ window.ANIL = {
         ojo: 'El sitio actual habla de 14 cabañas y 13 habitaciones; aquí dice 26 cabañas. Confirmar también chimenea y terraza privada en todas.',
         fotosH: 'Descubre cada rincón.',
         fotos: [['cabana-guirnaldas', 'Un refugio entre montañas'], ['jardin', 'Conexión con el paisaje'], ['cabana-desayuno', 'Descanso natural'], ['mirador-picnic', 'Espacios para compartir'], ['cabana-living', 'Comodidad auténtica'], ['fogata', 'Calidez en cada detalle']],
-        cta: ['Consultar por una cabaña', 'Cabaña'] },
+        cta: ['Consultar por una cabaña', 'Cabaña'], reserva: true },
 
       { id: 'habitaciones', tab: 'Habitaciones', foto: 'hab-velas.jpg', alt: 'Habitación matrimonial de la hostería',
         sub: 'Dormir bien, despertar mejor.',
@@ -79,7 +82,7 @@ window.ANIL = {
         ojo: 'Confirmar calefacción central y Wi-Fi en las habitaciones; el sitio actual nombra frigobar y baño privado.',
         fotosH: 'Descubre nuestras habitaciones.',
         fotos: [['hab-azul', 'Espacios diseñados para el descanso'], ['lobby-lectura', 'Confort y calidez andina'], ['desayuno', 'Detalles pensados para tu estadía'], ['fachada-azul', 'Espacios acogedores y armónicos'], ['checkin', 'Habitaciones cómodas y funcionales']],
-        cta: ['Consultar por una habitación', 'Habitación / Hostería'] },
+        cta: ['Consultar por una habitación', 'Habitación / Hostería'], reserva: true },
 
       { id: 'spa', tab: 'Spa Añil', foto: 'spa-piedras.jpg', alt: 'Masaje con piedras calientes en el Spa Añil',
         sub: 'El cuerpo agradece, la mente se aquieta.',

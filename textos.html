@@ -133,7 +133,7 @@ em{font-style:italic;color:var(--blue)}
     {k:'c-pie',h:'Pie de página',tx:'<p>'+A.pie.texto+'</p><p>'+A.pie.firma+'</p>'}]});
   A.detalle.fichas.forEach(function(f,n){
     var g={id:f.id,titulo:f.tab,href:'index.html#fichas',ficha:f.id,items:[]};
-    g.items.push({k:f.id+'-pres',h:'Presentación',tx:'<p><strong>'+f.h+'</strong></p><p>'+f.bajada+'</p>'});
+    if(f.h)g.items.push({k:f.id+'-pres',h:'Presentación',tx:'<p><strong>'+f.h+'</strong></p><p>'+f.bajada+'</p>'});
     g.items.push({k:f.id+'-txt',h:'Texto principal',tx:'<p><strong>'+f.sub+'</strong></p>'+P(f.p)});
     if(f.datos)g.items.push({k:f.id+'-datos',h:f.datosH||'Datos',tx:L(f.datos.map(function(d){return d[0]+'<b>'+d[1]+'</b>'})),ojos:f.datos.filter(function(d){return d[2]}).map(function(d){return d[0]+': '+d[2]})});
     (f.tablas||[]).forEach(function(t,i){g.items.push({k:f.id+'-t'+i,h:t.h,tx:L(t.filas.map(function(r){return r[0]+' · '+r[1]+'<b>'+r[2]+'</b>'})),ojos:t.filas.filter(function(r){return r[3]}).map(function(r){return r[0]+': '+r[3]})})});

@@ -54,6 +54,7 @@
   '.k-baj{margin-top:18px;font-size:17px;color:var(--k-ink);max-width:36rem}'+
   '.k-ficha h4{font:var(--k-h4w,500) clamp(21px,1.8vw,25px)/1.15 var(--k-disp);margin:36px 0 12px}'+
   '.k-main p{color:var(--k-mute);max-width:66ch}'+
+  '.k-main h3+p{margin-top:18px}'+
 
   '.k-main p+p{margin-top:12px}'+
   '.k-main p.k-baj{color:var(--k-ink)}'+
@@ -206,7 +207,7 @@
   R.detalle=function(el){
     var D=A.detalle;
     var pan=D.fichas.map(function(f){
-      var main='<h3>'+f.h+'</h3><p class="k-baj">'+f.bajada+'</p><h4>'+f.sub+'</h4>'+ps(f.p);
+      var main=(f.h?'<h3>'+f.h+'</h3><p class="k-baj">'+f.bajada+'</p><h4>'+f.sub+'</h4>':'<h3>'+f.sub+'</h3>')+ps(f.p); /* sin presentación, el subtítulo pasa a ser el título */
       if(f.extra)main+='<h4>'+f.extra.h+'</h4><p>'+f.extra.p+'</p>';
       if(f.nota)main+='<p class="k-nota">'+f.nota+'</p>';
       if(f.cita)main+='<figure class="k-cita"><blockquote>'+f.cita[0]+'</blockquote><figcaption>'+f.cita[1]+'</figcaption></figure>';
